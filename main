@@ -1,0 +1,19 @@
+import pandas as pd
+import re
+
+# fájl beolvasása
+with open("putto.txt", "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+# csak a számokat tartalmazó sorok kinyerése (pl. "1, 7, 9, 10, 13, 18, 19, 20")
+draws = [re.findall(r"\d+", line) for line in lines if "," in line]
+
+# DataFrame-be rendezés
+df = pd.DataFrame(draws, columns=[f"num{i+1}" for i in range(8)])
+df = df.astype(int)
+
+print(df.head())
+
+# opcionális: mentés CSV-be
+df.to_csv("putto_numbers.csv", index=False, encoding="utf-8")
+print("✅ Mentve putto_numbers.csv néven")
